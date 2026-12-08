@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Tutorial Center — Grade 7 Social Studies Unit 1 Interactive Quiz</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+            amharic: ['Noto Sans Ethiopic', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef6ff',
+              100: '#d9eaff',
+              500: '#1d6ce0',
+              600: '#1554b8',
+              700: '#104191',
+              900: '#0b295e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 min-h-screen text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity & Custom Inline SVG Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-amber-500 p-0.5 shadow-md flex-shrink-0">
+          <svg viewBox="0 0 64 64" class="w-full h-full rounded-2xl bg-slate-900" xmlns="http://www.w3.org/2000/svg" aria-label="YT Tutorial Center Logo">
+            <circle cx="32" cy="32" r="29" fill="#0f2952" stroke="#facc15" stroke-width="2.5"/>
+            <path d="M16 24L32 16L48 24L32 32Z" fill="#38bdf8"/>
+            <path d="M22 27V37C22 40 26.5 43 32 43C37.5 43 42 40 42 37V27" fill="none" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="24" y="45" width="16" height="8" rx="2" fill="#ef4444"/>
+            <polygon points="30,47 30,51 35,49" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">YT TUTORIAL CENTER</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-100 text-amber-800 border border-amber-200">Grade 7 • Unit 1</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Physical Characteristics of the Earth • Contact: <span class="text-slate-700 font-semibold">0938017837</span></p>
+        </div>
+      </div>
+
+      <!-- Narrator & Teacher Dashboard Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- British Female Narrator Toggle & Status -->
+        <button id="narratorToggleBtn" type="button" onclick="toggleNarrator()" title="Toggle British Female Narrator"
+          class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition shadow-sm">
+          <span id="narratorPulse" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span id="narratorStatusText">UK Narrator: ON</span>
+        </button>
+
+        <!-- Teacher Dashboard Button -->
+        <button type="button" onclick="openTeacherDashboard()"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-white hover:bg-slate-700 transition shadow-sm">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span>Teacher Portal</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Notification Toast (Replaces alert()) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transition-all">
+    <span id="toastIcon" class="text-lg">ℹ️</span>
+    <p id="toastMessage" class="text-sm font-medium leading-snug"></p>
+  </div>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: WELCOME & STUDENT IDENTIFICATION SCREEN           -->
+    <!-- ========================================================= -->
+    <section id="welcomeScreen" class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 px-6 sm:px-10 py-8 text-white">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase mb-3">
+          <span>Interactive Bilingual Assessment (English & አማርኛ)</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+          Grade 7 Social Studies — Unit 1 Assessment
+        </h2>
+        <p class="mt-2 text-blue-100 text-sm sm:text-base max-w-2xl">
+          Physical Characteristics of the Earth: Origin of the Solar System, Shape & Movements, Spheres & Internal Layers, Rocks & Minerals, and Ethiopian Rock Distribution.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-10 space-y-6">
+        <!-- Assessment Overview Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100 text-center">
+            <div class="text-2xl font-extrabold text-blue-700">70</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Total Items</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 text-center">
+            <div class="text-2xl font-extrabold text-emerald-700">5 + 5 + 60</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">T/F • Match • MCQ</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100 text-center">
+            <div class="text-2xl font-extrabold text-amber-700">Instant</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">Irreversible Feedback</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-purple-50 border border-purple-100 text-center">
+            <div class="text-2xl font-extrabold text-purple-700">UK Voice</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">British Narrator</div>
+          </div>
+        </div>
+
+        <!-- Student Identification Form -->
+        <div class="bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Student Identification</h3>
+            <span class="text-xs font-semibold text-rose-600">* Required before starting</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="studentNameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name <span class="text-rose-500">*</span></label>
+              <input id="studentNameInput" type="text" placeholder="e.g., Abebe Kebede"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
+            </div>
+            <div>
+              <label for="studentIdInput" class="block text-sm font-semibold text-slate-700 mb-1.5">Student ID Number <span class="text-rose-500">*</span></label>
+              <input id="studentIdInput" type="text" placeholder="e.g., G7-2026-042"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
+            </div>
+          </div>
+          <p id="idErrorMsg" class="hidden text-sm font-semibold text-rose-600">
+            Please enter both your Full Name and Student ID Number to begin the assessment.
+          </p>
+        </div>
+
+        <!-- Instructions Box -->
+        <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-4 sm:p-5 text-sm text-amber-950 space-y-1.5">
+          <p class="font-bold flex items-center gap-2">
+            <span>📌 Important Rules & Features:</span>
+          </p>
+          <ul class="list-disc list-inside space-y-1 text-amber-900">
+            <li><strong>Irreversible Answers:</strong> Once you click an option, your choice is locked in immediately, highlighting green if correct or red with the right answer if incorrect.</li>
+            <li><strong>Bilingual Explanations:</strong> Every item includes a detailed explanation in both <strong>English</strong> and <strong>Amharic (አማርኛ)</strong>.</li>
+            <li><strong>British Female Narrator:</strong> Click the speaker button on any question or explanation to hear it read aloud in a British accent.</li>
+            <li><strong>Navigation:</strong> Use <em>Back</em>, <em>Jump Next / Skip</em>, or the Question Navigator grid to move freely, then click <em>Submit Quiz</em> at the end.</li>
+          </ul>
+        </div>
+
+        <!-- Start Quiz Button -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <button type="button" onclick="previewBritishVoice()"
+            class="w-full sm:w-auto px-5 py-3.5 rounded-2xl font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition flex items-center justify-center gap-2">
+            <span>🔊 Test British Narrator Voice</span>
+          </button>
+
+          <button id="startQuizBtn" type="button" onclick="startQuiz()"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl font-extrabold text-base text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg shadow-blue-600/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+            <span>Start Quiz Now</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: ACTIVE INTERACTIVE QUIZ SCREEN                    -->
+    <!-- ========================================================= -->
+    <section id="quizScreen" class="hidden space-y-5">
+
+      <!-- Top Progress & Student Status Strip -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="sectionBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-800">
+              Part I: True / False
+            </span>
+            <span id="questionCounter" class="text-sm font-bold text-slate-700">
+              Question 1 of 70
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="text-slate-500">Student: <strong id="displayStudentName" class="text-slate-800"></strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Score: <span id="liveScoreDisplay">0</span> / 70
+            </span>
+          </div>
+        </div>
+
+        <!-- Visual Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300" style="width: 1.4%"></div>
+        </div>
+
+        <!-- Quick Question Jump Drawer Toggle -->
+        <div class="mt-3 flex items-center justify-between text-xs">
+          <span id="answeredCountLabel" class="text-slate-500 font-medium">Answered: 0 of 70</span>
+          <button type="button" onclick="toggleQuestionGrid()" class="text-blue-600 hover:text-blue-800 font-bold flex items-center gap-1">
+            <span>Jump to Question #</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Collapsible Question Navigator Grid -->
+        <div id="questionGridDrawer" class="hidden mt-3 pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-3 mb-2 text-[11px] font-semibold text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Correct</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Incorrect</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span> Current</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Unanswered</span>
+          </div>
+          <div id="questionGridButtons" class="grid grid-cols-10 sm:grid-cols-14 gap-1.5 max-h-44 overflow-y-auto p-1">
+            <!-- Dynamically populated 1..70 buttons -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Question Card -->
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 p-5 sm:p-8 space-y-6">
+        <!-- Question Prompt & Narrator Button -->
+        <div class="flex items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <p id="questionInstruction" class="text-xs font-bold uppercase tracking-wider text-indigo-600"></p>
+            <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed"></h3>
+          </div>
+          <button type="button" onclick="narrateCurrentQuestion()" title="Listen to question with British Narrator"
+            class="flex-shrink-0 p-3 rounded-2xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition shadow-sm flex items-center gap-1.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            </svg>
+            <span class="hidden sm:inline text-xs font-bold">Read</span>
+          </button>
+        </div>
+
+        <!-- Answer Options Container (Dynamically rendered for T/F, Matching Clickable Buttons, or MCQ) -->
+        <div id="optionsContainer" class="space-y-3">
+          <!-- Buttons injected here -->
+        </div>
+
+        <!-- Instant Feedback & Bilingual Explanation Card (Appears immediately upon clicking an option) -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-5 border-2 transition-all space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="feedbackBadgeIcon" class="text-2xl"></span>
+              <div>
+                <h4 id="feedbackHeadline" class="font-extrabold text-base"></h4>
+                <p id="feedbackCorrectLine" class="text-xs font-semibold"></p>
+              </div>
+            </div>
+            <button type="button" onclick="narrateCurrentExplanation()"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/80 hover:bg-white text-slate-800 border border-slate-300 shadow-sm flex items-center gap-1.5 transition">
+              <span>🔊 Narrate Explanation</span>
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-black/10 space-y-2.5 text-sm leading-relaxed">
+            <div class="bg-white/75 rounded-xl p-3.5">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-blue-700 mb-1">English Explanation</span>
+              <p id="explanationEn" class="text-slate-800 font-medium"></p>
+            </div>
+            <div class="bg-white/75 rounded-xl p-3.5 font-amharic">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1">የአማርኛ ማብራሪያ (Amharic Explanation)</span>
+              <p id="explanationAm" class="text-slate-900 font-medium leading-loose"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Controls Footer: Back, Jump Next / Skip, and Submit -->
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="backBtn" type="button" onclick="prevQuestion()"
+            class="px-5 py-3 rounded-2xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <div class="flex items-center gap-3 ml-auto">
+            <button id="nextSkipBtn" type="button" onclick="nextOrSkipQuestion()"
+              class="px-5 py-3 rounded-2xl font-bold text-sm bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition flex items-center gap-2">
+              <span id="nextSkipLabel">Jump Next / Skip</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+
+            <button id="submitQuizBtn" type="button" onclick="submitQuiz()"
+              class="px-6 py-3 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-700 hover:to-teal-700 shadow-md shadow-emerald-600/20 transition flex items-center gap-2">
+              <span>Submit Quiz</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: AUTO-GRADED RESULTS & EMAIL SUBMISSION SCREEN     -->
+    <!-- ========================================================= -->
+    <section id="resultsScreen" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-blue-700 px-6 sm:px-10 py-8 text-white text-center">
+          <div class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">
+            Official Assessment Report
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Quiz Completed & Auto-Graded!</h2>
+          <p class="text-emerald-100 text-sm mt-1">YT Tutorial Center • Grade 7 Social Studies (Unit 1)</p>
+        </div>
+
+        <div class="p-6 sm:p-10 space-y-6">
+          <!-- Student & Score Summary Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold uppercase text-slate-400">Examinee Details</span>
+              <p id="resStudentName" class="text-lg font-extrabold text-slate-900 mt-1"></p>
+              <p class="text-sm text-slate-600 font-medium">ID: <span id="resStudentId" class="font-bold text-slate-800"></span></p>
+              <p id="resTimestamp" class="text-xs text-slate-400 mt-1"></p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200 text-center flex flex-col justify-center">
+              <span class="text-xs font-bold uppercase text-blue-600">Total Score</span>
+              <div class="text-3xl sm:text-4xl font-extrabold text-blue-900 mt-1">
+                <span id="resRawScore">0</span> <span class="text-lg font-bold text-blue-600">/ 70</span>
+              </div>
+              <p id="resPercentage" class="text-sm font-bold text-blue-700 mt-0.5">0%</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-center flex flex-col justify-center">
+              <span class="text-xs font-bold uppercase text-amber-700">Performance Grade</span>
+              <div id="resGradeBadge" class="text-2xl font-extrabold text-amber-900 mt-1">—</div>
+              <p id="resBreakdown" class="text-xs font-semibold text-amber-800 mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Send Score via Email to Teacher (mesayferedegn2@gmail.com) -->
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="space-y-1 text-center sm:text-left">
+              <h3 class="text-base font-extrabold text-indigo-950">Send Official Score to Teacher</h3>
+              <p class="text-xs sm:text-sm text-indigo-800">
+                Click below to transmit your complete score report directly to <strong class="underline">mesayferedegn2@gmail.com</strong>.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 w-full sm:w-auto">
+              <a id="mailtoTeacherBtn" href="#"
+                class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-extrabold text-sm text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>Email Score to Teacher</span>
+              </a>
+              <button type="button" onclick="copyReportToClipboard()"
+                class="w-full sm:w-auto px-4 py-3.5 rounded-2xl font-bold text-sm bg-white text-indigo-700 border border-indigo-300 hover:bg-indigo-100 transition">
+                Copy Report
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="openTeacherDashboard()"
+              class="px-5 py-3 rounded-2xl font-bold text-sm bg-slate-800 text-white hover:bg-slate-700 transition">
+              View Teacher Summary Dashboard
+            </button>
+            <button type="button" onclick="resetQuizForNewStudent()"
+              class="px-5 py-3 rounded-2xl font-bold text-sm bg-blue-600 text-white hover:bg-blue-700 transition">
+              Start New Attempt
+            </button>
+          </div>
+
+          <!-- Detailed Question-by-Question Review -->
+          <div class="pt-4 border-t border-slate-200 space-y-3">
+            <h3 class="text-lg font-extrabold text-slate-900">Complete Item Review & Bilingual Explanations</h3>
+            <div id="reviewListContainer" class="space-y-3 max-h-[34rem] overflow-y-auto pr-1">
+              <!-- Populated dynamically on submission -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: TEACHER NOTIFICATION / SUMMARY DASHBOARD          -->
+    <!-- ========================================================= -->
+    <section id="teacherDashboardScreen" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-900 px-6 sm:px-8 py-6 text-white flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Instructor Analytics & Records</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Teacher Summary Dashboard</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Recipient Email: mesayferedegn2@gmail.com | YT Tutorial Center (0938017837)</p>
+          </div>
+          <button type="button" onclick="closeTeacherDashboard()"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">
+            ← Back to Quiz
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Class Summary Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold text-slate-500">Total Submissions</span>
+              <p id="dashTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+              <span class="text-xs font-bold text-blue-600">Class Average</span>
+              <p id="dashAvgScore" class="text-2xl font-extrabold text-blue-900 mt-1">0%</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <span class="text-xs font-bold text-emerald-600">Highest Score</span>
+              <p id="dashHighScore" class="text-2xl font-extrabold text-emerald-900 mt-1">0 / 70</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <span class="text-xs font-bold text-amber-700">Pass Rate (≥50%)</span>
+              <p id="dashPassRate" class="text-2xl font-extrabold text-amber-900 mt-1">0%</p>
+            </div>
+          </div>
+
+          <!-- Submissions Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                  <th class="py-3 px-4 font-bold">#</th>
+                  <th class="py-3 px-4 font-bold">Student Full Name</th>
+                  <th class="py-3 px-4 font-bold">ID Number</th>
+                  <th class="py-3 px-4 font-bold">Score (/70)</th>
+                  <th class="py-3 px-4 font-bold">Percentage</th>
+                  <th class="py-3 px-4 font-bold">Date & Time</th>
+                  <th class="py-3 px-4 font-bold">Action</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody" class="divide-y divide-slate-200">
+                <!-- Rows dynamically inserted -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="exportDashboardCSV()"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+              Export Records (CSV)
+            </button>
+            <button type="button" onclick="clearTeacherRecords()"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+              Clear Stored Records
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-500">
+    <p class="font-semibold text-slate-600">YT Tutorial Center • Grade 7 Social Studies (Unit 1: Physical Characteristics of the Earth)</p>
+    <p class="mt-1">Contact: 0938017837 • Teacher Email: mesayferedegn2@gmail.com</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: COMPLETE 70-ITEM DATASET, ENGINE & NARRATOR   -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * Complete 70-Item Dataset for Grade 7 Social Studies Unit 1
+     * - 5 True / False Items
+     * - 5 Matching Items (featured with clickable term buttons on the right/grid)
+     * - 60 Multiple Choice Items (proportionally distributed: 15 A, 15 B, 15 C, 15 D; non-patterned)
+     * - Detailed bilingual explanations (English & Amharic) for every single item
+     */
+    const quizData = [
+      // ==================== PART I: TRUE OR FALSE (5 ITEMS) ====================
+      {
+        id: 1,
+        section: "Part I: True or False",
+        instruction: "Determine whether the following statement is True or False.",
+        type: "tf",
+        question: "The Earth is a perfect sphere with an equal radius at both the Equator and the North and South Poles.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "False",
+        explanationEn: "False. The Earth is an oblate spheroid (geoid), not a perfect sphere. Because of the centrifugal force created by its rotation, it bulges slightly at the Equator and is slightly flattened at the North and South Poles.",
+        explanationAm: "ሐሰት። መሬት ፍጹም ክብ (Perfect sphere) ሳትሆን በዋልታዎቿ አካባቢ ጠፍጣፋና በምድር ወገብ አካባቢ ያበጠች (Oblate spheroid) ናት። ይህም የሆነው መሬት በዛቢያዋ ስትሽከረከር በሚፈጠረው የስበት ኃይል ምክንያት ነው።"
+      },
+      {
+        id: 2,
+        section: "Part I: True or False",
+        instruction: "Determine whether the following statement is True or False.",
+        type: "tf",
+        question: "The Sun comprises about 99.8% of the total mass of our solar system.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "True",
+        explanationEn: "True. The Sun is the massive star at the center of our solar system, holding approximately 99.8% of the entire system's mass and providing the gravitational pull that keeps all eight planets in orbit.",
+        explanationAm: "እውነት። ፀሐይ የሥርዓተ-ፀሐይ እምብርት ስትሆን ከአጠቃላይ የሥርዓተ-ፀሐይ መጠነ-ቁስ (Mass) 99.8 በመቶውን ትይዛለች፤ እንዲሁም ፕላኔቶች በምህዋራቸው እንዲዞሩ የሚያደርግ የስበት ኃይል ትሰጣለች።"
+      },
+      {
+        id: 3,
+        section: "Part I: True or False",
+        instruction: "Determine whether the following statement is True or False.",
+        type: "tf",
+        question: "Seismic waves generated by earthquakes serve as a direct source of information about the Earth's interior.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "False",
+        explanationEn: "False. Earthquake (seismic) waves and meteorites are indirect sources of information about the Earth's interior. Direct sources include rock samples from deep mines, volcanic magma, and deep drilling projects like the Kola well.",
+        explanationAm: "ሐሰት። የመሬት መንቀጥቀጥ ሞገዶችና ሜትዮራይቶች ስለ መሬት ውስጣዊ ክፍል መረጃ የሚሰጡ ተዘዋዋሪ (Indirect) ምንጮች ናቸው። ቀጥተኛ ምንጮች የሚባሉት የማዕድን ቁፋሮ ናሙናዎች፣ የእሳተ ገሞራ ቅልጥ አለት (ማግማ) እና ጥልቅ ቁፋሮዎች ናቸው።"
+      },
+      {
+        id: 4,
+        section: "Part I: True or False",
+        instruction: "Determine whether the following statement is True or False.",
+        type: "tf",
+        question: "Sedimentary rocks are arranged in layers and contain major fossil fuels such as coal, petroleum, and natural gas.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "True",
+        explanationEn: "True. Sedimentary rocks form from accumulated layers (strata) of eroded sediments over millions of years. They preserve fossils and act as a warehouse for major energy resources including coal, petroleum, and natural gas.",
+        explanationAm: "እውነት። ደለል አለቶች (Sedimentary rocks) በንብርብር የተቀመጡ ሲሆኑ የጥንት ሕይወት ያላቸው ነገሮች ቅሪተ-አካልን (Fossils) እንዲሁም እንደ የድንጋይ ከሰል፣ ነዳጅ ዘይትና የተፈጥሮ ጋዝ ያሉ የኃይል ምንጮችን ይይዛሉ።"
+      },
+      {
+        id: 5,
+        section: "Part I: True or False",
+        instruction: "Determine whether the following statement is True or False.",
+        type: "tf",
+        question: "In Ethiopia, metamorphic rocks are predominantly found covering the central plateau around Addis Ababa.",
+        options: [
+          { key: "True", text: "True" },
+          { key: "False", text: "False" }
+        ],
+        correct: "False",
+        explanationEn: "False. Central Ethiopia (including Addis Ababa) is predominantly covered by igneous rocks. Metamorphic rocks are mainly distributed along the northern, western, and southern edges of Ethiopia, while eastern Ethiopia is covered by sedimentary rocks.",
+        explanationAm: "ሐሰት። አዲስ አበባን ጨምሮ መካከለኛው የኢትዮጵያ ክፍል በዋናነት በእሳተ ገሞራ አለቶች (Igneous rocks) የተሸፈነ ነው። ልውጥ አለቶች (Metamorphic rocks) በብዛት የሚገኙት በሰሜን፣ በምዕራብና በደቡብ የኢትዮጵያ ጠረፎች አካባቢ ነው።"
+      },
+
+      // ==================== PART II: MATCHING ITEMS (5 ITEMS) ====================
+      {
+        id: 6,
+        section: "Part II: Matching (Clickable Terms)",
+        instruction: "Match the description on the left with the correct term button on the right.",
+        type: "matching",
+        question: "Description 1: The solid or rocky outer part of the Earth that includes landforms such as mountains, plateaus, and plains.",
+        options: [
+          { key: "A", text: "A. Biosphere" },
+          { key: "B", text: "B. Solstice" },
+          { key: "C", text: "C. Lithosphere" },
+          { key: "D", text: "D. Equinox" },
+          { key: "E", text: "E. Meteorite" },
+          { key: "F", text: "F. Magma" },
+          { key: "G", text: "G. Hydrosphere" }
+        ],
+        correct: "C",
+        explanationEn: "The Lithosphere (from the Greek 'lithos' meaning stone) is the rigid, rocky outer shell of the Earth comprising continents, mountains, valleys, and ocean floors.",
+        explanationAm: "ሊቶስፌር (Lithosphere) ማለት ተራሮችን፣ አምባ ምድሮችን፣ ሜዳዎችንና ሸለቆዎችን የሚያካትት ጠጣርና ድንጋያማ የመሬት ውጫዊ ክፍል ነው።"
+      },
+      {
+        id: 7,
+        section: "Part II: Matching (Clickable Terms)",
+        instruction: "Match the description on the left with the correct term button on the right.",
+        type: "matching",
+        question: "Description 2: A broken fragment of an asteroid that survives its fiery passage through the Earth's atmosphere and lands on the Earth's surface.",
+        options: [
+          { key: "A", text: "A. Biosphere" },
+          { key: "B", text: "B. Solstice" },
+          { key: "C", text: "C. Lithosphere" },
+          { key: "D", text: "D. Equinox" },
+          { key: "E", text: "E. Meteorite" },
+          { key: "F", text: "F. Magma" },
+          { key: "G", text: "G. Hydrosphere" }
+        ],
+        correct: "E",
+        explanationEn: "A Meteorite is a meteoroid that does not completely vaporize in the Earth's atmosphere and successfully lands on the Earth's surface.",
+        explanationAm: "ሜትዮራይት (Meteorite) ማለት ከአስትሮይድ ተሰብሮ ወደ መሬት ከባቢ አየር ከገባ በኋላ ሙሉ በሙሉ ሳይቃጠል መሬት ላይ የሚያርፍ ድንጋያማ አካል ነው።"
+      },
+      {
+        id: 8,
+        section: "Part II: Matching (Clickable Terms)",
+        instruction: "Match the description on the left with the correct term button on the right.",
+        type: "matching",
+        question: "Description 3: Either of the two days in the year (June 21 or December 21) when the Sun shines directly overhead at the Tropic of Cancer or Tropic of Capricorn.",
+        options: [
+          { key: "A", text: "A. Biosphere" },
+          { key: "B", text: "B. Solstice" },
+          { key: "C", text: "C. Lithosphere" },
+          { key: "D", text: "D. Equinox" },
+          { key: "E", text: "E. Meteorite" },
+          { key: "F", text: "F. Magma" },
+          { key: "G", text: "G. Hydrosphere" }
+        ],
+        correct: "B",
+        explanationEn: "A Solstice occurs when the Sun reaches its farthest northern declination (June 21 at the Tropic of Cancer) or southern declination (December 21 at the Tropic of Capricorn), producing the longest or shortest day of the year.",
+        explanationAm: "ሶልስቲስ (Solstice) የሚባለው ፀሐይ በሰኔ 21 በካንሰር መስመር ወይም በታኅሣሥ 21 በካፕሪኮርን መስመር ላይ በቀጥታ በምትወጣበት ጊዜ ሲሆን በዓመቱ ውስጥ ረጅሙን ቀን ወይም ረጅሙን ሌሊት ያስከትላል።"
+      },
+      {
+        id: 9,
+        section: "Part II: Matching (Clickable Terms)",
+        instruction: "Match the description on the left with the correct term button on the right.",
+        type: "matching",
+        question: "Description 4: Molten rock material found beneath the surface of the Earth at depths of 60 to 200 km under extreme temperatures.",
+        options: [
+          { key: "A", text: "A. Biosphere" },
+          { key: "B", text: "B. Solstice" },
+          { key: "C", text: "C. Lithosphere" },
+          { key: "D", text: "D. Equinox" },
+          { key: "E", text: "E. Meteorite" },
+          { key: "F", text: "F. Magma" },
+          { key: "G", text: "G. Hydrosphere" }
+        ],
+        correct: "F",
+        explanationEn: "Magma is hot, molten rock located beneath the Earth's surface (at depths of 60 to 200 km where temperatures reach 900°C to 1600°C). Once it erupts onto the surface, it is called lava.",
+        explanationAm: "ማግማ (Magma) ከመሬት ወለል በታች ከ60 እስከ 200 ኪሎ ሜትር ጥልቀት ላይ በከፍተኛ ሙቀት የሚገኝ የቀለጠ አለት ነው። ወደ መሬት ወለል ሲወጣ ደግሞ ላቫ ይባላል።"
+      },
+      {
+        id: 10,
+        section: "Part II: Matching (Clickable Terms)",
+        instruction: "Match the description on the left with the correct term button on the right.",
+        type: "matching",
+        question: "Description 5: The narrow zone near the Earth's surface where all living organisms—plants, animals, and humans—exist.",
+        options: [
+          { key: "A", text: "A. Biosphere" },
+          { key: "B", text: "B. Solstice" },
+          { key: "C", text: "C. Lithosphere" },
+          { key: "D", text: "D. Equinox" },
+          { key: "E", text: "E. Meteorite" },
+          { key: "F", text: "F. Magma" },
+          { key: "G", text: "G. Hydrosphere" }
+        ],
+        correct: "A",
+        explanationEn: "The Biosphere (from the Greek 'bio' meaning life) is the life-supporting zone of the Earth extending from the ocean floor up several kilometers into the atmosphere.",
+        explanationAm: "ባዮስፌር (Biosphere) ማለት ተክሎች፣ እንስሳትና የሰው ልጆችን ጨምሮ ሁሉም ሕይወት ያላቸው ነገሮች የሚኖሩበት የመሬት ክፍል ነው።"
+      },
+
+      // ==================== PART III: 60 MULTIPLE CHOICE ITEMS ====================
+      // Distribution: 15 A, 15 B, 15 C, 15 D (Non-patterned)
+      {
+        id: 11,
+        section: "Part III: Multiple Choice (Q1 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "1. According to geologists, approximately how many years ago was the Earth formed?",
+        options: [
+          { key: "A", text: "A. 2.5 billion years ago" },
+          { key: "B", text: "B. 3.6 billion years ago" },
+          { key: "C", text: "C. 6.4 billion years ago" },
+          { key: "D", text: "D. 4.6 billion years ago" }
+        ],
+        correct: "D",
+        explanationEn: "Geologists estimate that the Earth and the rest of our solar system formed approximately 4.6 billion years ago from a spinning disc of hot gases and dust.",
+        explanationAm: "የሥነ-ምድር ተመራማሪዎች (Geologists) መሬት ከ4.6 ቢሊዮን ዓመታት በፊት ከሚሽከረከር የጋዝና የአቧራ ክምችት እንደተፈጠረች ይገምታሉ።"
+      },
+      {
+        id: 12,
+        section: "Part III: Multiple Choice (Q2 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "2. Which two gases primarily composed the large swirling cloud of hot gases from which the solar system originated?",
+        options: [
+          { key: "A", text: "A. Oxygen and nitrogen" },
+          { key: "B", text: "B. Carbon dioxide and argon" },
+          { key: "C", text: "C. Methane and neon" },
+          { key: "D", text: "D. Hydrogen and helium" }
+        ],
+        correct: "D",
+        explanationEn: "The solar system originated from a huge swirling mass of loosely packed hot gases—largely hydrogen and helium—mixed with dust particles.",
+        explanationAm: "ሥርዓተ-ፀሐይ የተፈጠረው በዋናነት ሃይድሮጅን እና ሂሊየም ከተባሉ ጋዞችና ከአቧራ ብናኞች ክምችት ነው።"
+      },
+      {
+        id: 13,
+        section: "Part III: Multiple Choice (Q3 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "3. What force pulled the swirling gases and dust particles together to form a thin spinning disc in the early solar system?",
+        options: [
+          { key: "A", text: "A. Gravitational pull" },
+          { key: "B", text: "B. Magnetic repulsion" },
+          { key: "C", text: "C. Frictional resistance" },
+          { key: "D", text: "D. Atmospheric pressure" }
+        ],
+        correct: "A",
+        explanationEn: "Gravitational pull gradually drew the swirling gases and dust particles together into a thin spinning disc that split into rings to form the Sun and planets.",
+        explanationAm: "የስበት ኃይል (Gravitational pull) ጋዞችንና የአቧራ ብናኞችን ወደ አንድነት በመሳብ ፀሐይንና ፕላኔቶችን የፈጠረ ቀጭን የሚሽከረከር ዲስክ እንዲፈጠር አድርጓል።"
+      },
+      {
+        id: 14,
+        section: "Part III: Multiple Choice (Q4 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "4. In August 2006, the International Astronomical Union reclassified Pluto as a:",
+        options: [
+          { key: "A", text: "A. Terrestrial planet" },
+          { key: "B", text: "B. Dwarf planet" },
+          { key: "C", text: "C. Gas giant" },
+          { key: "D", text: "D. Main-belt asteroid" }
+        ],
+        correct: "B",
+        explanationEn: "Until August 2006, Pluto was counted as the ninth planet, when the International Astronomical Union reclassified it—along with Ceres and 2003 UB313—as a dwarf planet.",
+        explanationAm: "እስከ ነሐሴ 2006 (እ.ኤ.አ) ድረስ ፕሉቶ እንደ ዘጠነኛ ፕላኔት ትቆጠር ነበር፤ ነገር ግን ዓለም አቀፉ የሥነ-ፈለክ ኅብረት ፕሉቶን ድንክ ፕላኔት (Dwarf planet) ብሎ መድቧታል።"
+      },
+      {
+        id: 15,
+        section: "Part III: Multiple Choice (Q5 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "5. Approximately how far is the Sun from the Earth?",
+        options: [
+          { key: "A", text: "A. 300,000 km" },
+          { key: "B", text: "B. 15 million km" },
+          { key: "C", text: "C. 99.8 million km" },
+          { key: "D", text: "D. 150 million km" }
+        ],
+        correct: "D",
+        explanationEn: "The Sun is located at an average distance of about 150 million kilometers from the Earth, which prevents its extreme heat from burning life on Earth.",
+        explanationAm: "ፀሐይ ከመሬት በአማካይ 150 ሚሊዮን ኪሎ ሜትር ያህል ርቃ ትገኛለች።"
+      },
+      {
+        id: 16,
+        section: "Part III: Multiple Choice (Q6 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "6. How long does it take for sunlight traveling at 300,000 km/s to reach the Earth?",
+        options: [
+          { key: "A", text: "A. About 2 minutes" },
+          { key: "B", text: "B. About 5 minutes" },
+          { key: "C", text: "C. About 8 minutes" },
+          { key: "D", text: "D. About 15 minutes" }
+        ],
+        correct: "C",
+        explanationEn: "Dividing 150,000,000 km by 300,000 km/s equals 500 seconds, which is approximately 8 minutes (8 minutes and 20 seconds).",
+        explanationAm: "ብርሃን በሰከንድ 300,000 ኪሎ ሜትር ስለሚጓዝ 150 ሚሊዮን ኪሎ ሜትር ርቀት አቋርጦ መሬት ለመድረስ 8 ደቂቃ ያህል ይፈጅበታል።"
+      },
+      {
+        id: 17,
+        section: "Part III: Multiple Choice (Q7 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "7. The English word 'planet' is derived from the Greek word 'Planetai', which literally means:",
+        options: [
+          { key: "A", text: "A. Wanderers" },
+          { key: "B", text: "B. Shining stars" },
+          { key: "C", text: "C. Rocky spheres" },
+          { key: "D", text: "D. Fixed bodies" }
+        ],
+        correct: "A",
+        explanationEn: "The term 'planet' comes from the Greek 'Planetai' meaning 'wanderers', because ancient observers saw planets moving across the background of fixed stars.",
+        explanationAm: "'ፕላኔት' የሚለው ቃል 'ፕላኔታይ' ከሚለው የግሪክ ቃል የመጣ ሲሆን ትርጉሙም 'ተንቀሳቃሾች' ወይም 'ተቅበዝባዦች' (Wanderers) ማለት ነው።"
+      },
+      {
+        id: 18,
+        section: "Part III: Multiple Choice (Q8 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "8. What is the geometric shape of the orbital paths along which planets revolve around the Sun?",
+        options: [
+          { key: "A", text: "A. Perfectly circular" },
+          { key: "B", text: "B. Elliptical" },
+          { key: "C", text: "C. Rectangular" },
+          { key: "D", text: "D. Triangular" }
+        ],
+        correct: "B",
+        explanationEn: "All eight planets revolve around the Sun along elongated, oval-shaped paths called elliptical orbits.",
+        explanationAm: "ሁሉም ስምንቱ ፕላኔቶች በፀሐይ ዙሪያ የሚዞሩበት ምህዋር (Orbit) ሞላላ ወይም ኢሊፕቲካል (Elliptical) ቅርጽ አለው።"
+      },
+      {
+        id: 19,
+        section: "Part III: Multiple Choice (Q9 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "9. Which of the following planets belongs to the group of inner (terrestrial) planets?",
+        options: [
+          { key: "A", text: "A. Jupiter" },
+          { key: "B", text: "B. Saturn" },
+          { key: "C", text: "C. Mars" },
+          { key: "D", text: "D. Neptune" }
+        ],
+        correct: "C",
+        explanationEn: "The four inner planets closest to the Sun are Mercury, Venus, Earth, and Mars. Jupiter, Saturn, Uranus, and Neptune are outer planets.",
+        explanationAm: "ለፀሐይ ቅርብ የሆኑት አራቱ ውስጣዊ ፕላኔቶች ሜርኩሪ፣ ቬኑስ፣ መሬት እና ማርስ ናቸው።"
+      },
+      {
+        id: 20,
+        section: "Part III: Multiple Choice (Q10 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "10. Why are Mercury, Venus, Earth, and Mars referred to as terrestrial planets?",
+        options: [
+          { key: "A", text: "A. They are composed mainly of swirling gases" },
+          { key: "B", text: "B. They are the largest planets in the solar system" },
+          { key: "C", text: "C. They exist in a solid state with rocky surfaces" },
+          { key: "D", text: "D. They lie beyond the main asteroid belt" }
+        ],
+        correct: "C",
+        explanationEn: "Astronomers call the four inner planets 'terrestrial' (Earth-like) because they exist in a solid state and have hard, rocky surfaces.",
+        explanationAm: "ሜርኩሪ፣ ቬኑስ፣ መሬት እና ማርስ ጠጣርና ድንጋያማ ገጽታ ስላላቸው 'ቴሬስትሪያል ፕላኔቶች' (Terrestrial planets) ይባላሉ።"
+      },
+      {
+        id: 21,
+        section: "Part III: Multiple Choice (Q11 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "11. Which of the following is classified as an outer planet or gas giant?",
+        options: [
+          { key: "A", text: "A. Venus" },
+          { key: "B", text: "B. Uranus" },
+          { key: "C", text: "C. Mercury" },
+          { key: "D", text: "D. Earth" }
+        ],
+        correct: "B",
+        explanationEn: "Jupiter, Saturn, Uranus, and Neptune are the four outer planets. Because they are huge and composed mostly of gases, they are called gas giants.",
+        explanationAm: "ጁፒተር፣ ሳተርን፣ ዩራነስ እና ኔፕቱን ከፀሐይ ርቀው የሚገኙ ግዙፍ የጋዝ ፕላኔቶች (Gas giants) ናቸው።"
+      },
+      {
+        id: 22,
+        section: "Part III: Multiple Choice (Q12 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "12. Between the orbits of which two planets is the main asteroid belt located?",
+        options: [
+          { key: "A", text: "A. Earth and Mars" },
+          { key: "B", text: "B. Mars and Jupiter" },
+          { key: "C", text: "C. Jupiter and Saturn" },
+          { key: "D", text: "D. Venus and Earth" }
+        ],
+        correct: "B",
+        explanationEn: "Most asteroids in our solar system orbit the Sun in the main asteroid belt situated between the orbits of Mars and Jupiter.",
+        explanationAm: "አብዛኞቹ አስትሮይዶች የሚገኙት በማርስ እና በጁፒተር ምህዋሮች መካከል በሚገኘው የአስትሮይድ ቀበቶ ውስጥ ነው።"
+      },
+      {
+        id: 23,
+        section: "Part III: Multiple Choice (Q13 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "13. What are small rocky fragments called when they break off from colliding asteroids in space?",
+        options: [
+          { key: "A", text: "A. Constellations" },
+          { key: "B", text: "B. Dwarf planets" },
+          { key: "C", text: "C. Meteoroids" },
+          { key: "D", text: "D. Satellites" }
+        ],
+        correct: "C",
+        explanationEn: "When asteroids collide in space, small broken pieces snap off; these fragments traveling through space are known as meteoroids.",
+        explanationAm: "አስትሮይዶች እርስ በርስ ሲጋጩ ተሰብረው የሚወጡ ትናንሽ ድንጋያማ ስብርባሪዎች ሜትዮሮይድስ (Meteoroids) ይባላሉ።"
+      },
+      {
+        id: 24,
+        section: "Part III: Multiple Choice (Q14 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "14. A meteoroid that enters the Earth's atmosphere, vaporizes, and creates a streak of light is commonly called a:",
+        options: [
+          { key: "A", text: "A. Gas giant" },
+          { key: "B", text: "B. Shooting star" },
+          { key: "C", text: "C. Orbiting moon" },
+          { key: "D", text: "D. Solar flare" }
+        ],
+        correct: "B",
+        explanationEn: "When a meteoroid enters Earth's atmosphere, friction heats and vaporizes it into a glowing streak of light (a meteor), popularly called a 'shooting star'.",
+        explanationAm: "ሜትዮሮይድ ወደ መሬት ከባቢ አየር ሲገባ ተቃጥሎ የሚፈጥረው የብርሃን መስመር 'ተወርዋሪ ኮከብ' (Shooting star) ይባላል።"
+      },
+      {
+        id: 25,
+        section: "Part III: Multiple Choice (Q15 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "15. How many recognized constellations cover the entire night sky today?",
+        options: [
+          { key: "A", text: "A. 48" },
+          { key: "B", text: "B. 64" },
+          { key: "C", text: "C. 88" },
+          { key: "D", text: "D. 108" }
+        ],
+        correct: "C",
+        explanationEn: "Astronomers officially recognize a total of 88 constellations covering the entire celestial sphere, including Andromeda, Cassiopeia, and Cepheus.",
+        explanationAm: "በአሁኑ ጊዜ መላውን የሌሊት ሰማይ የሚሸፍኑ 88 የከዋክብት ስብስቦች (Constellations) ይገኛሉ።"
+      },
+      {
+        id: 26,
+        section: "Part III: Multiple Choice (Q16 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "16. Which constellation in the night sky is named after the 'Queen of Ethiopia'?",
+        options: [
+          { key: "A", text: "A. Andromeda" },
+          { key: "B", text: "B. Cepheus" },
+          { key: "C", text: "C. Cassiopeia" },
+          { key: "D", text: "D. Aquarius" }
+        ],
+        correct: "C",
+        explanationEn: "In classical astronomy, Cassiopeia represents the Queen of Ethiopia, Cepheus represents the King of Ethiopia, and Andromeda represents the Princess of Ethiopia.",
+        explanationAm: "በሥነ-ፈለክ ጥናት ካሲዮፒያ (Cassiopeia) 'የኢትዮጵያ ንግሥት' ተብላ ስትጠራ አንድሮሜዳ ልዕልት፣ ሴፊየስ ደግሞ ንጉሥ ተብለው ይታወቃሉ።"
+      },
+      {
+        id: 27,
+        section: "Part III: Multiple Choice (Q17 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "17. What term best describes the actual shape of the Earth, which bulges at the Equator and flattens slightly at the poles?",
+        options: [
+          { key: "A", text: "A. Flat disc" },
+          { key: "B", text: "B. Perfect cube" },
+          { key: "C", text: "C. Cone" },
+          { key: "D", text: "D. Oblate spheroid" }
+        ],
+        correct: "D",
+        explanationEn: "The Earth's shape is an oblate spheroid (geoid), meaning it has a slightly greater diameter at the Equator than from pole to pole.",
+        explanationAm: "በዋልታዎቿ ጠፍጣፋ ሆና በምድር ወገብ ያበጠችው የመሬት ትክክለኛ ቅርጽ ኦብሌት ስፌሮይድ (Oblate spheroid) ወይም ጂኦይድ ይባላል።"
+      },
+      {
+        id: 28,
+        section: "Part III: Multiple Choice (Q18 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "18. Why does the Earth bulge slightly at the Equator instead of forming a perfect sphere?",
+        options: [
+          { key: "A", text: "A. High ocean tides at the tropics" },
+          { key: "B", text: "B. Uneven distribution of continents" },
+          { key: "C", text: "C. Intense solar radiation at the Equator" },
+          { key: "D", text: "D. Gravitational force caused by the Earth's rotation" }
+        ],
+        correct: "D",
+        explanationEn: "The rotational motion of the Earth generates outward force at the Equator while gravity pulls toward the center, resulting in an equatorial bulge and polar flattening.",
+        explanationAm: "መሬት በዛቢያዋ ስትሽከረከር በሚፈጠረው የስበትና የመወርወር ኃይል ምክንያት በምድር ወገብ አካባቢ ትንሽ እንድታብጥ ሆናለች።"
+      },
+      {
+        id: 29,
+        section: "Part III: Multiple Choice (Q19 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "19. Which observation provides physical evidence that the Earth is spherical rather than flat?",
+        options: [
+          { key: "A", text: "A. All places on Earth see sunrise at the exact same moment" },
+          { key: "B", text: "B. An approaching ship's mast appears before its hull" },
+          { key: "C", text: "C. The horizon remains completely flat from high altitudes" },
+          { key: "D", text: "D. Stars stay fixed in the same position all night" }
+        ],
+        correct: "B",
+        explanationEn: "Because the Earth's surface curves, when a ship approaches the shore, observers first see its top mast or funnel before the lower hull comes into view.",
+        explanationAm: "መሬት ክብ ስለሆነች አንድ መርከብ ወደ ወደብ ሲቃረብ መጀመሪያ የላይኛው ምሰሶው (Mast) ታይቶ ቀጥሎ ታችኛው አካሉ ይታያል።"
+      },
+      {
+        id: 30,
+        section: "Part III: Multiple Choice (Q20 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "20. Why do places located in the east experience sunrise earlier than places in the west?",
+        options: [
+          { key: "A", text: "A. The Earth rotates on its axis from west to east" },
+          { key: "B", text: "B. The Earth revolves around the Sun from north to south" },
+          { key: "C", text: "C. The Sun orbits the Earth from east to west" },
+          { key: "D", text: "D. The Equator is closer to the Sun than the poles" }
+        ],
+        correct: "A",
+        explanationEn: "Earth rotates counter-clockwise from west to east, causing eastern regions to turn into sunlight before western regions.",
+        explanationAm: "መሬት በዛቢያዋ ከምዕራብ ወደ ምሥራቅ ስለምትሽከረከር በምሥራቅ የሚገኙ ቦታዎች ቀድመው የፀሐይ መውጣትን ያያሉ።"
+      },
+      {
+        id: 31,
+        section: "Part III: Multiple Choice (Q21 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "21. At what angle is the Earth's axis of rotation tilted relative to its orbital plane?",
+        options: [
+          { key: "A", text: "A. 15°" },
+          { key: "B", text: "B. 45°" },
+          { key: "C", text: "C. 23½°" },
+          { key: "D", text: "D. 66½°" }
+        ],
+        correct: "C",
+        explanationEn: "The Earth's imaginary axis is tilted at an angle of 23½° (23.5 degrees), which plays a key role in seasonal daylight and temperature variations.",
+        explanationAm: "የመሬት ዛቢያ ከቀጥታ መስመር በ23½ ዲግሪ ያህል ዘንበል ብሎ ይገኛል።"
+      },
+      {
+        id: 32,
+        section: "Part III: Multiple Choice (Q22 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "22. Which phenomenon is a direct result of the Earth's 24-hour rotation on its axis?",
+        options: [
+          { key: "A", text: "A. The alternation of day and night" },
+          { key: "B", text: "B. The occurrence of the four seasons" },
+          { key: "C", text: "C. The annual equinoxes and solstices" },
+          { key: "D", text: "D. Variation in the length of a calendar year" }
+        ],
+        correct: "A",
+        explanationEn: "As the Earth completes one rotation every 24 hours, the half facing the Sun experiences daytime while the half facing away experiences night.",
+        explanationAm: "መሬት በየ24 ሰዓቱ በዛቢያዋ ስትሽከረከር ግማሹ ክፍል ወደ ፀሐይ ሲዞር ቀን፣ ሌላው ግማሽ ሲርቅ ደግሞ ሌሊት ይሆናል።"
+      },
+      {
+        id: 33,
+        section: "Part III: Multiple Choice (Q23 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "23. What causes the regular rise and fall of ocean waters known as high and low tides?",
+        options: [
+          { key: "A", text: "A. Winds blowing across the atmosphere" },
+          { key: "B", text: "B. Gravitational pull of the Sun and Moon on the rotating Earth" },
+          { key: "C", text: "C. Melting of glaciers during summer solstice" },
+          { key: "D", text: "D. Volcanic eruptions on the ocean floor" }
+        ],
+        correct: "B",
+        explanationEn: "High and low tides occur as the Earth rotates under the combined gravitational attraction of the Moon and the Sun pulling on Earth's oceans.",
+        explanationAm: "መሬት በምትሽከረከርበት ጊዜ በፀሐይ እና በጨረቃ የስበት ኃይል ምክንያት የውቅያኖስ ውኃ ከፍና ዝቅ እያለ ማዕበል (High and low tide) ይፈጥራል።"
+      },
+      {
+        id: 34,
+        section: "Part III: Multiple Choice (Q24 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "24. How long does it take the Earth to complete one full revolution around the Sun?",
+        options: [
+          { key: "A", text: "A. 24 hours" },
+          { key: "B", text: "B. 365¼ days" },
+          { key: "C", text: "C. 30 days" },
+          { key: "D", text: "D. 180 days" }
+        ],
+        correct: "B",
+        explanationEn: "One complete orbital revolution of the Earth around the Sun takes 365¼ days (one solar year).",
+        explanationAm: "መሬት በፀሐይ ዙሪያ አንድ ሙሉ ዙር ለመዞር 365¼ ቀናት (አንድ ዓመት) ይፈጅባታል።"
+      },
+      {
+        id: 35,
+        section: "Part III: Multiple Choice (Q25 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "25. At approximately what speed does the Earth revolve around the Sun?",
+        options: [
+          { key: "A", text: "A. 1,000 miles per hour" },
+          { key: "B", text: "B. 15,000 miles per hour" },
+          { key: "C", text: "C. 36,500 miles per hour" },
+          { key: "D", text: "D. 68,000 miles per hour" }
+        ],
+        correct: "D",
+        explanationEn: "The Earth travels along its orbit around the Sun at an average speed of approximately 68,000 miles per hour.",
+        explanationAm: "መሬት በፀሐይ ዙሪያ በሰዓት በግምት 68,000 ማይል ፍጥነት ትጓዛለች።"
+      },
+      {
+        id: 36,
+        section: "Part III: Multiple Choice (Q26 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "26. On which two dates do equinoxes occur, resulting in equal lengths of day and night across the entire Earth?",
+        options: [
+          { key: "A", text: "A. March 21 and September 23" },
+          { key: "B", text: "B. June 21 and December 21" },
+          { key: "C", text: "C. January 1 and July 1" },
+          { key: "D", text: "D. April 22 and October 24" }
+        ],
+        correct: "A",
+        explanationEn: "On March 21 (Spring Equinox) and September 23 (Autumn Equinox), the Sun's rays fall vertically on the Equator, creating 12 hours of day and 12 hours of night worldwide.",
+        explanationAm: "መጋቢት 12 (March 21) እና መስከረም 13 (September 23) ፀሐይ በምድር ወገብ ላይ በቀጥታ ስለምትወጣ በመላው ዓለም ቀንና ሌሊት እኩል ይሆናሉ (Equinox)።"
+      },
+      {
+        id: 37,
+        section: "Part III: Multiple Choice (Q27 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "27. Which parallel of latitude receives the direct vertical rays of the Sun on June 21 (Summer Solstice)?",
+        options: [
+          { key: "A", text: "A. The Equator" },
+          { key: "B", text: "B. The Tropic of Cancer" },
+          { key: "C", text: "C. The Tropic of Capricorn" },
+          { key: "D", text: "D. The Arctic Circle" }
+        ],
+        correct: "B",
+        explanationEn: "On June 21, the Northern Hemisphere is tilted toward the Sun and the Tropic of Cancer (23½° N) receives direct overhead sunlight, marking the Summer Solstice.",
+        explanationAm: "ሰኔ 14 (June 21) የፀሐይ ጨረር በቀጥታ በትሮፒክ ኦፍ ካንሰር (Tropic of Cancer) ላይ ስለሚያርፍ በሰሜናዊ ንፍቀ-ክበብ ረጅሙ ቀን ይሆናል።"
+      },
+      {
+        id: 38,
+        section: "Part III: Multiple Choice (Q28 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "28. On December 21, when the Sun shines directly overhead at the Tropic of Capricorn, the Northern Hemisphere experiences:",
+        options: [
+          { key: "A", text: "A. Its longest day and shortest night" },
+          { key: "B", text: "B. Equal day and night" },
+          { key: "C", text: "C. Summer solstice" },
+          { key: "D", text: "D. Its longest night and shortest day" }
+        ],
+        correct: "D",
+        explanationEn: "On December 21 (Winter Solstice in the North), direct sunlight hits the Tropic of Capricorn in the South, giving the Northern Hemisphere its shortest day and longest night.",
+        explanationAm: "ታኅሣሥ 12 (December 21) ፀሐይ በደቡባዊ ንፍቀ-ክበብ በካፕሪኮርን መስመር ላይ በቀጥታ ስለምትወጣ በሰሜናዊ ንፍቀ-ክበብ ረጅሙ ሌሊትና አጭሩ ቀን ይሆናል።"
+      },
+      {
+        id: 39,
+        section: "Part III: Multiple Choice (Q29 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "29. Which Greek root word meaning 'stone' gives the lithosphere its name?",
+        options: [
+          { key: "A", text: "A. Atmos" },
+          { key: "B", text: "B. Hydro" },
+          { key: "C", text: "C. Lithos" },
+          { key: "D", text: "D. Bios" }
+        ],
+        correct: "C",
+        explanationEn: "Lithos means 'stone' in Greek, Hydro means 'water', Atmos means 'vapor/air', and Bio means 'life'.",
+        explanationAm: "'ሊቶስ' (Lithos) የሚለው የግሪክ ቃል ትርጉም 'ድንጋይ' ማለት ሲሆን የመሬትን ጠጣር አካል ይወክላል።"
+      },
+      {
+        id: 40,
+        section: "Part III: Multiple Choice (Q30 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "30. What is the lowest place in Ethiopia's lithosphere, lying 116 meters below sea level?",
+        options: [
+          { key: "A", text: "A. Ras Dashen" },
+          { key: "B", text: "B. Dallol" },
+          { key: "C", text: "C. Lake Tana" },
+          { key: "D", text: "D. Bale Mountains" }
+        ],
+        correct: "B",
+        explanationEn: "In Ethiopia, the lithosphere varies drastically from Ras Dashen (4,620 m above sea level) down to the Dallol Depression (116 m below sea level).",
+        explanationAm: "በኢትዮጵያ ውስጥ ዝቅተኛው ቦታ ከባሕር ወለል በታች 116 ሜትር ዝቅ ብሎ የሚገኘው ዳሎል (Dallol) ነው።"
+      },
+      {
+        id: 41,
+        section: "Part III: Multiple Choice (Q31 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "31. Approximately what percentage of the Earth's surface is covered by oceans?",
+        options: [
+          { key: "A", text: "A. 21%" },
+          { key: "B", text: "B. 50%" },
+          { key: "C", text: "C. 71%" },
+          { key: "D", text: "D. 97%" }
+        ],
+        correct: "C",
+        explanationEn: "Oceans cover nearly 71% of the Earth's surface area and hold about 97% of all the water on Earth.",
+        explanationAm: "ውቅያኖሶች ከአጠቃላይ የመሬት ገጽታ 71 በመቶውን ይሸፍናሉ፤ እንዲሁም ከመሬት ውኃ 97 በመቶውን ይይዛሉ።"
+      },
+      {
+        id: 42,
+        section: "Part III: Multiple Choice (Q32 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "32. Which two gases together make up about 99% of the Earth's atmosphere?",
+        options: [
+          { key: "A", text: "A. Oxygen and carbon dioxide" },
+          { key: "B", text: "B. Nitrogen and oxygen" },
+          { key: "C", text: "C. Hydrogen and helium" },
+          { key: "D", text: "D. Argon and methane" }
+        ],
+        correct: "B",
+        explanationEn: "Nitrogen (78%) and Oxygen (21%) together account for 99% of Earth's atmosphere, while all other gases make up the remaining 1%.",
+        explanationAm: "ናይትሮጅን (78%) እና ኦክሲጅን (21%) በአንድነት የመሬትን ከባቢ አየር 99 በመቶ ይይዛሉ።"
+      },
+      {
+        id: 43,
+        section: "Part III: Multiple Choice (Q33 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "33. What is the approximate percentage of nitrogen in the Earth's atmosphere?",
+        options: [
+          { key: "A", text: "A. 21%" },
+          { key: "B", text: "B. 46.6%" },
+          { key: "C", text: "C. 1%" },
+          { key: "D", text: "D. 78%" }
+        ],
+        correct: "D",
+        explanationEn: "Nitrogen is the most abundant gas in the atmosphere at 78%, entering the air through volcanic eruptions and the decay of dead organisms.",
+        explanationAm: "ናይትሮጅን በከባቢ አየር ውስጥ በብዛት የሚገኝ ጋዝ ሲሆን 78 በመቶውን ይሸፍናል።"
+      },
+      {
+        id: 44,
+        section: "Part III: Multiple Choice (Q34 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "34. Which process is primarily responsible for producing the oxygen present in the Earth's atmosphere?",
+        options: [
+          { key: "A", text: "A. Photosynthesis by plants" },
+          { key: "B", text: "B. Volcanic eruptions" },
+          { key: "C", text: "C. Decay of dead animals" },
+          { key: "D", text: "D. Melting of polar ice" }
+        ],
+        correct: "A",
+        explanationEn: "Oxygen (21% of the atmosphere) is primarily produced by green plants during photosynthesis.",
+        explanationAm: "በከባቢ አየር ውስጥ የሚገኘው ኦክሲጅን (21%) በዋናነት የሚመረተው በዕፅዋት አማካኝነት ነው።"
+      },
+      {
+        id: 45,
+        section: "Part III: Multiple Choice (Q35 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "35. Which scenario best illustrates an interaction between the biosphere, hydrosphere, and lithosphere?",
+        options: [
+          { key: "A", text: "A. Nitrogen entering the air from a volcanic eruption" },
+          { key: "B", text: "B. Humans building a stone dam to harness river water for electricity" },
+          { key: "C", text: "C. Planets revolving in elliptical orbits around the Sun" },
+          { key: "D", text: "D. Iron and nickel compressing inside the Earth's inner core" }
+        ],
+        correct: "B",
+        explanationEn: "Humans (biosphere) using rock materials (lithosphere) to build a dam and generate electricity from river water (hydrosphere) directly connects all three subsystems.",
+        explanationAm: "የሰው ልጆች (ባዮስፌር) ከድንጋይ (ሊቶስፌር) ግድብ ሠርተው ከወንዝ ውኃ (ሃይድሮስፌር) ኤሌክትሪክ ማመንጨታቸው የሦስቱን ክፍሎች መስተጋብር ያሳያል።"
+      },
+      {
+        id: 46,
+        section: "Part III: Multiple Choice (Q36 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "36. What is the approximate radius of the Earth from its surface to its center?",
+        options: [
+          { key: "A", text: "A. 2,900 km" },
+          { key: "B", text: "B. 4,620 km" },
+          { key: "C", text: "C. 12,000 km" },
+          { key: "D", text: "D. 6,500 km" }
+        ],
+        correct: "D",
+        explanationEn: "The Earth has a radius of nearly 6,500 km from the surface to the center of the inner core, though humans have drilled only 12 km deep.",
+        explanationAm: "ከመሬት ወለል እስከ እምብርቷ ድረስ ያለው ርቀት (Radius) በግምት 6,500 ኪሎ ሜትር ነው።"
+      },
+      {
+        id: 47,
+        section: "Part III: Multiple Choice (Q37 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "37. Which of the following is a direct source of information about the Earth's internal structure?",
+        options: [
+          { key: "A", text: "A. Studying fallen meteorites" },
+          { key: "B", text: "B. Analyzing earthquake waves" },
+          { key: "C", text: "C. Measuring ocean tides" },
+          { key: "D", text: "D. Examining molten magma from volcanic eruptions" }
+        ],
+        correct: "D",
+        explanationEn: "Molten magma ejected during volcanic eruptions, rock samples from deep mines, and deep ocean drilling provide direct physical samples from inside the Earth.",
+        explanationAm: "በእሳተ ገሞራ ፍንዳታ ወቅት የሚወጣው ቅልጥ አለት (ማግማ) ስለ መሬት ውስጣዊ አካል ቀጥተኛ መረጃ ይሰጣል።"
+      },
+      {
+        id: 48,
+        section: "Part III: Multiple Choice (Q38 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "38. How deep have gold mining operations in the Republic of South Africa enabled scientists to collect rock samples?",
+        options: [
+          { key: "A", text: "A. 3 to 4 km" },
+          { key: "B", text: "B. 12 to 15 km" },
+          { key: "C", text: "C. 30 to 40 km" },
+          { key: "D", text: "D. 60 to 200 km" }
+        ],
+        correct: "A",
+        explanationEn: "Deep gold mines in the Republic of South Africa reach depths of 3 to 4 km beneath the surface, allowing direct rock sampling.",
+        explanationAm: "በደቡብ አፍሪካ የሚካሄደው የወርቅ ማዕድን ቁፋሮ ከመሬት በታች ከ3 እስከ 4 ኪሎ ሜትር ጥልቀት ያላቸውን የአለት ናሙናዎች ለማግኘት አስችሏል።"
+      },
+      {
+        id: 49,
+        section: "Part III: Multiple Choice (Q39 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "39. Where is the 'Kola well', the deepest man-made research drill hole reaching 12 km, located?",
+        options: [
+          { key: "A", text: "A. Kola Peninsula in Russia" },
+          { key: "B", text: "B. Afar Depression in Ethiopia" },
+          { key: "C", text: "C. Witwatersrand in South Africa" },
+          { key: "D", text: "D. Mariana Trench in the Pacific" }
+        ],
+        correct: "A",
+        explanationEn: "The Kola Superdeep Borehole ('Kola well') on the Kola Peninsula in Russia reached a depth of 12 km, making it the deepest artificial hole on Earth.",
+        explanationAm: "በሰው ልጆች የተቆፈረው እጅግ ጥልቁ ጉድጓድ 'ኮላ ዌል' (Kola well) የሚገኘው በሩሲያ ኮላ ባሕረ ገብ መሬት ላይ ሲሆን 12 ኪሎ ሜትር ጥልቀት አለው።"
+      },
+      {
+        id: 50,
+        section: "Part III: Multiple Choice (Q40 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "40. How does the study of meteorites help geologists infer the composition of the Earth's core?",
+        options: [
+          { key: "A", text: "A. Meteorites originate from the Earth's mantle" },
+          { key: "B", text: "B. Meteorites contain fossils of ancient marine organisms" },
+          { key: "C", text: "C. Meteorite cores consist of iron and nickel, similar to Earth" },
+          { key: "D", text: "D. Meteorites are composed purely of sedimentary layers" }
+        ],
+        correct: "C",
+        explanationEn: "Because meteorites formed from the same solar nebula as Earth and have cores rich in iron and nickel, scientists infer that Earth's core is also composed of iron and nickel.",
+        explanationAm: "ወደ መሬት የሚወድቁ ሜትዮራይቶች እምብርት ከብረትና ከኒኬል የተሠራ መሆኑ የመሬትም እምብርት ተመሳሳይ ይዘት እንዳለው ለመገመት ያስችላል።"
+      },
+      {
+        id: 51,
+        section: "Part III: Multiple Choice (Q41 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "41. What is the average thickness of the Earth's continental crust?",
+        options: [
+          { key: "A", text: "A. 5 to 6 km" },
+          { key: "B", text: "B. 30 to 40 km" },
+          { key: "C", text: "C. 2,900 km" },
+          { key: "D", text: "D. 6,500 km" }
+        ],
+        correct: "B",
+        explanationEn: "The continental crust averages 30 to 40 km in thickness, whereas the thinner oceanic crust is only 5 to 6 km thick.",
+        explanationAm: "የአህጉራዊ ቅርፊት (Continental crust) አማካይ ውፍረት ከ30 እስከ 40 ኪሎ ሜትር ሲሆን የውቅያኖስ ቅርፊት ግን ከ5 እስከ 6 ኪሎ ሜትር ብቻ ነው።"
+      },
+      {
+        id: 52,
+        section: "Part III: Multiple Choice (Q42 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "42. Why is the continental crust commonly referred to as SIAL?",
+        options: [
+          { key: "A", text: "A. It consists mainly of sulfur and aluminum" },
+          { key: "B", text: "B. It is made of sodium and iron" },
+          { key: "C", text: "C. It contains silver and limestone" },
+          { key: "D", text: "D. Its major constituent elements are silica and aluminum" }
+        ],
+        correct: "D",
+        explanationEn: "SIAL is an acronym formed from Silica (Si) and Aluminum (Al), the two dominant elements in the continental crust.",
+        explanationAm: "አህጉራዊ ቅርፊት በዋናነት ሲሊካ (Si) እና አልሙኒየም (Al) ከተባሉ ንጥረ ነገሮች ስለተሠራ 'ሲያል' (SIAL) ይባላል።"
+      },
+      {
+        id: 53,
+        section: "Part III: Multiple Choice (Q43 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "43. Which layer of the Earth's interior is the thickest and accounts for about 84% of the Earth's volume?",
+        options: [
+          { key: "A", text: "A. Mantle" },
+          { key: "B", text: "B. Crust" },
+          { key: "C", text: "C. Inner core" },
+          { key: "D", text: "D. Outer core" }
+        ],
+        correct: "A",
+        explanationEn: "The mantle lies beneath the crust, is approximately 2,900 km thick, and makes up about 84% of the Earth's total volume.",
+        explanationAm: "ማንትል (Mantle) 2,900 ኪሎ ሜትር ያህል ውፍረት ያለው ሲሆን ከመሬት አጠቃላይ ይዘት 84 በመቶውን የሚይዝ እጅግ ወፍራሙ ንብርብር ነው።"
+      },
+      {
+        id: 54,
+        section: "Part III: Multiple Choice (Q44 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "44. What is the approximate temperature of the Earth's core?",
+        options: [
+          { key: "A", text: "A. 6,000°C" },
+          { key: "B", text: "B. 900°C" },
+          { key: "C", text: "C. 1,600°C" },
+          { key: "D", text: "D. 2,900°C" }
+        ],
+        correct: "A",
+        explanationEn: "The innermost layer of the Earth, the core (NIFE), reaches an extreme temperature of about 6,000°C.",
+        explanationAm: "የመሬት ውስጣዊ እምብርት (Core) የሙቀት መጠን በግምት 6,000 ዲግሪ ሴልሺየስ ይደርሳል።"
+      },
+      {
+        id: 55,
+        section: "Part III: Multiple Choice (Q45 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "45. Why does the Earth's inner core remain in a solid state despite extremely high temperatures?",
+        options: [
+          { key: "A", text: "A. It is cooled by underground water from the hydrosphere" },
+          { key: "B", text: "B. It contains no metallic elements" },
+          { key: "C", text: "C. Intense gravitational pressure compresses the iron and nickel into a solid" },
+          { key: "D", text: "D. It is exposed directly to outer space" }
+        ],
+        correct: "C",
+        explanationEn: "Although the inner core is around 6,000°C, the immense gravitational pressure of the overlying layers compresses the iron and nickel into a dense solid.",
+        explanationAm: "በውስጠኛው እምብርት (Inner core) ላይ ያለው ከፍተኛ የስበት ግፊት የቀለጠውን ብረትና ኒኬል አምቆ ጠጣር እንዲሆን ያደርገዋል።"
+      },
+      {
+        id: 56,
+        section: "Part III: Multiple Choice (Q46 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "46. Which single element is the most abundant by weight in the Earth's crust, accounting for 46.6%?",
+        options: [
+          { key: "A", text: "A. Oxygen" },
+          { key: "B", text: "B. Silicon" },
+          { key: "C", text: "C. Aluminum" },
+          { key: "D", text: "D. Iron" }
+        ],
+        correct: "A",
+        explanationEn: "Oxygen (46.6%) is the most abundant element by weight in the Earth's crust, followed by Silicon (27.72%) and Aluminum (8.13%).",
+        explanationAm: "በመሬት ቅርፊት ውስጥ በክብደት በብዛት የሚገኘው ንጥረ ነገር ኦክሲጅን ሲሆን 46.6 በመቶውን ይይዛል።"
+      },
+      {
+        id: 57,
+        section: "Part III: Multiple Choice (Q47 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "47. Approximately what percentage of the Earth's total crust is composed of the eight most abundant elements?",
+        options: [
+          { key: "A", text: "A. 46.6%" },
+          { key: "B", text: "B. 74.3%" },
+          { key: "C", text: "C. 84.0%" },
+          { key: "D", text: "D. 98.0%" }
+        ],
+        correct: "D",
+        explanationEn: "Eight elements (Oxygen, Silicon, Aluminum, Iron, Calcium, Sodium, Potassium, and Magnesium) make up about 98% (99.59% exact sum) of the Earth's crust.",
+        explanationAm: "ስምንቱ ዋና ዋና ንጥረ ነገሮች በአንድነት የመሬትን ቅርፊት 98 በመቶ ያህል ይሸፍናሉ።"
+      },
+      {
+        id: 58,
+        section: "Part III: Multiple Choice (Q48 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "48. Which of the following best defines a mineral?",
+        options: [
+          { key: "A", text: "A. Any molten magma erupted onto the Earth's surface" },
+          { key: "B", text: "B. A mixture of organic remains and decayed plants" },
+          { key: "C", text: "C. A naturally occurring inorganic solid with a definite chemical composition" },
+          { key: "D", text: "D. An artificial compound manufactured in laboratories" }
+        ],
+        correct: "C",
+        explanationEn: "Minerals are naturally occurring inorganic solids with a specific internal crystalline structure and a definite chemical composition; they form the building blocks of rocks.",
+        explanationAm: "ማዕድናት (Minerals) በተፈጥሮ የሚገኙ፣ ሕይወት የሌላቸው (Inorganic)፣ የተወሰነ ውስጣዊ አወቃቀርና ኬሚካላዊ ይዘት ያላቸው ጠጣር ነገሮች ናቸው።"
+      },
+      {
+        id: 59,
+        section: "Part III: Multiple Choice (Q49 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "49. To which major rock-forming mineral group do mica, feldspar, and olivine belong?",
+        options: [
+          { key: "A", text: "A. Silicates" },
+          { key: "B", text: "B. Carbonates" },
+          { key: "C", text: "C. Sulfides" },
+          { key: "D", text: "D. Chlorides" }
+        ],
+        correct: "A",
+        explanationEn: "Mica, feldspar, and olivine are major examples of Silicate minerals, the largest group of rock-forming minerals in Earth's crust.",
+        explanationAm: "ማይካ፣ ፌልድስፓር እና ኦሊቪን ሲሊኬትስ (Silicates) በሚባለው ዋና የማዕድን ምድብ ውስጥ ይገኛሉ።"
+      },
+      {
+        id: 60,
+        section: "Part III: Multiple Choice (Q50 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "50. Quartz and magnetite are examples of which major mineral group?",
+        options: [
+          { key: "A", text: "A. Oxides" },
+          { key: "B", text: "B. Sulfates" },
+          { key: "C", text: "C. Carbonates" },
+          { key: "D", text: "D. Chlorides" }
+        ],
+        correct: "A",
+        explanationEn: "According to the rock-forming mineral classification, Quartz and Magnetite belong to the Oxides group.",
+        explanationAm: "ኳርትዝ እና ማግኔታይት ኦክሳይድስ (Oxides) በሚባለው የማዕድን ቡድን ውስጥ የሚመደቡ ናቸው።"
+      },
+      {
+        id: 61,
+        section: "Part III: Multiple Choice (Q51 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "51. From which Latin word meaning 'fire' is the term 'igneous' derived?",
+        options: [
+          { key: "A", text: "A. Sedimentum" },
+          { key: "B", text: "B. Morpho" },
+          { key: "C", text: "C. Lithos" },
+          { key: "D", text: "D. Ignis" }
+        ],
+        correct: "D",
+        explanationEn: "The word 'igneous' comes from the Latin word 'ignis', meaning fire, reflecting the formation of these rocks from hot molten magma.",
+        explanationAm: "'ኢግኒየስ' (Igneous) የሚለው ቃል 'እሳት' የሚል ትርጉም ካለው 'ኢግኒስ' (Ignis) ከሚለው የላቲን ቃል የመጣ ነው።"
+      },
+      {
+        id: 62,
+        section: "Part III: Multiple Choice (Q52 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "52. What are igneous rocks called when magma cools and solidifies on the Earth's surface?",
+        options: [
+          { key: "A", text: "A. Plutonic rocks" },
+          { key: "B", text: "B. Sedimentary rocks" },
+          { key: "C", text: "C. Extrusive (volcanic) rocks" },
+          { key: "D", text: "D. Foliated rocks" }
+        ],
+        correct: "C",
+        explanationEn: "Extrusive (volcanic) igneous rocks—such as basalt and obsidian—form when lava cools and solidifies rapidly on the Earth's surface.",
+        explanationAm: "ማግማ ወደ መሬት ወለል ወጥቶ ሲቀዘቅዝና ሲጠጥር የሚፈጠሩ አለቶች ኤክስትሩሲቭ ወይም ቮልካኒክ አለቶች (Extrusive igneous rocks) ይባላሉ።"
+      },
+      {
+        id: 63,
+        section: "Part III: Multiple Choice (Q53 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "53. Which rock is the most abundant example of an intrusive (plutonic) igneous rock?",
+        options: [
+          { key: "A", text: "A. Basalt" },
+          { key: "B", text: "B. Granite" },
+          { key: "C", text: "C. Obsidian" },
+          { key: "D", text: "D. Limestone" }
+        ],
+        correct: "B",
+        explanationEn: "Granite is the most abundant intrusive (plutonic) igneous rock, formed when magma cools and crystallizes slowly deep inside the Earth's crust.",
+        explanationAm: "ግራናይት (Granite) ከመሬት ውስጥ ማግማ ቀስ በቀስ ሲቀዘቅዝ የሚፈጠር እጅግ በብዛት የሚገኝ ኢንትሩሲቭ (Plutonic) አለት ነው።"
+      },
+      {
+        id: 64,
+        section: "Part III: Multiple Choice (Q54 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "54. In a sequence of undisturbed sedimentary rock layers, which layer is the oldest and hardest?",
+        options: [
+          { key: "A", text: "A. The middle layer" },
+          { key: "B", text: "B. The top layer" },
+          { key: "C", text: "C. The bottom layer" },
+          { key: "D", text: "D. All layers are the same age" }
+        ],
+        correct: "C",
+        explanationEn: "In sedimentary rock strata, sediments are deposited sequentially over time; therefore, the bottom layer is the oldest and hardest, while the top layer is the youngest and softest.",
+        explanationAm: "በደለል አለቶች ንብርብር ውስጥ ከታች የሚገኘው ንብርብር (Bottom layer) ቀድሞ የተከማቸ ስለሆነ እጅግ ጥንታዊውና ጠንካራው ነው።"
+      },
+      {
+        id: 65,
+        section: "Part III: Multiple Choice (Q55 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "55. Which two agents are primarily responsible for transforming pre-existing rocks into metamorphic rocks?",
+        options: [
+          { key: "A", text: "A. Heat and pressure" },
+          { key: "B", text: "B. Wind and rainfall" },
+          { key: "C", text: "C. Erosion and deposition" },
+          { key: "D", text: "D. Freezing and thawing" }
+        ],
+        correct: "A",
+        explanationEn: "Metamorphism transforms pre-existing igneous, sedimentary, or metamorphic rocks into new metamorphic rocks primarily through intense heat and pressure inside the Earth.",
+        explanationAm: "ቀደም ሲል የነበሩ አለቶችን ወደ ልውጥ አለቶች (Metamorphic rocks) የሚቀይሩት ሁለቱ ዋና ዋና ኃይሎች ሙቀት እና ግፊት (Heat and pressure) ናቸው።"
+      },
+      {
+        id: 66,
+        section: "Part III: Multiple Choice (Q56 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "56. Marble is a common metamorphic rock formed from the transformation of which sedimentary rock?",
+        options: [
+          { key: "A", text: "A. Limestone" },
+          { key: "B", text: "B. Sandstone" },
+          { key: "C", text: "C. Basalt" },
+          { key: "D", text: "D. Granite" }
+        ],
+        correct: "A",
+        explanationEn: "When limestone (a sedimentary rock) is subjected to intense heat and pressure beneath the Earth's surface, it recrystallizes into marble (a metamorphic rock).",
+        explanationAm: "እብነበረድ (Marble) የተባለው ልውጥ አለት የሚፈጠረው የበሃ ድንጋይ (Limestone) ለከፍተኛ ሙቀትና ግፊት ሲጋለጥ ነው።"
+      },
+      {
+        id: 67,
+        section: "Part III: Multiple Choice (Q57 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "57. Which rock type covers the largest area in the central part of Ethiopia, including Addis Ababa?",
+        options: [
+          { key: "A", text: "A. Sedimentary rocks" },
+          { key: "B", text: "B. Igneous rocks" },
+          { key: "C", text: "C. Metamorphic rocks" },
+          { key: "D", text: "D. Alluvial deposits" }
+        ],
+        correct: "B",
+        explanationEn: "Geological mapping of Ethiopia shows that igneous rocks (such as basalt) cover vast areas of the central highlands, including Addis Ababa and its surroundings.",
+        explanationAm: "አዲስ አበባን ጨምሮ መካከለኛው የኢትዮጵያ ክፍል በስፋት የተሸፈነው በእሳተ ገሞራ አለቶች (Igneous rocks) ነው።"
+      },
+      {
+        id: 68,
+        section: "Part III: Multiple Choice (Q58 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "58. Which region of Ethiopia is predominantly covered by sedimentary rocks?",
+        options: [
+          { key: "A", text: "A. Northern highlands" },
+          { key: "B", text: "B. Western lowlands" },
+          { key: "C", text: "C. Central plateau" },
+          { key: "D", text: "D. Eastern Ethiopia" }
+        ],
+        correct: "D",
+        explanationEn: "Eastern Ethiopia (such as the Somali/Ogaden lowlands) is predominantly covered by extensive layers of sedimentary rocks.",
+        explanationAm: "ምሥራቃዊ የኢትዮጵያ ክፍል በዋናነት በደለል አለቶች (Sedimentary rocks) የተሸፈነ ነው።"
+      },
+      {
+        id: 69,
+        section: "Part III: Multiple Choice (Q59 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "59. Where are metamorphic rocks mainly distributed in Ethiopia?",
+        options: [
+          { key: "A", text: "A. Strictly in the central Rift Valley" },
+          { key: "B", text: "B. Exclusively in the eastern Somali lowlands" },
+          { key: "C", text: "C. Only around Lake Tana" },
+          { key: "D", text: "D. Along the northern, western, and southern edges of the country" }
+        ],
+        correct: "D",
+        explanationEn: "Outcropping metamorphic rocks in Ethiopia are found primarily along the northern (Tigray), western (Benishangul/Gambella), and southern (Borena/Guji) borderlands.",
+        explanationAm: "ልውጥ አለቶች (Metamorphic rocks) በኢትዮጵያ ውስጥ በብዛት የሚገኙት በሰሜን፣ በምዕራብ እና በደቡብ የሀገሪቱ ጠረፋማ አካባቢዎች ነው።"
+      },
+      {
+        id: 70,
+        section: "Part III: Multiple Choice (Q60 / 60)",
+        instruction: "Select the single best answer.",
+        type: "mcq",
+        question: "60. Metallic minerals such as gold, platinum, copper, and iron in Ethiopia are primarily associated with:",
+        options: [
+          { key: "A", text: "A. Extrusive igneous rocks" },
+          { key: "B", text: "B. Layered sedimentary rocks" },
+          { key: "C", text: "C. Metamorphic rocks" },
+          { key: "D", text: "D. Oceanic crust sediments" }
+        ],
+        correct: "C",
+        explanationEn: "In Ethiopia, valuable metallic minerals—including gold, platinum, copper, iron, nickel, and lead—are primarily hosted within metamorphic rocks.",
+        explanationAm: "እንደ ወርቅ፣ ፕላቲነም፣ መዳብ እና ብረት ያሉ የብረት ማዕድናት በኢትዮጵያ ውስጥ በዋናነት የሚገኙት ከልውጥ አለቶች (Metamorphic rocks) ጋር ተያይዘው ነው።"
+      }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    let currentIndex = 0;
+    let studentName = "";
+    let studentId = "";
+    // userAnswers[i] stores { selected: string, isCorrect: boolean } or null
+    let userAnswers = new Array(quizData.length).fill(null);
+    let isSubmitted = false;
+    let narratorEnabled = true;
+    let selectedBritishVoice = null;
+
+    // ==================== BRITISH FEMALE NARRATOR ENGINE ====================
+    function loadBritishFemaleVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      // Priority list for British Female voices across Chrome, Edge, Safari, macOS, Windows
+      const preferredNames = [
+        'Google UK English Female',
+        'Microsoft Libby Online (Natural) - English (United Kingdom)',
+        'Microsoft Sonia Online (Natural) - English (United Kingdom)',
+        'Microsoft Hazel - English (United Kingdom)',
+        'Microsoft Susan - English (United Kingdom)',
+        'Kate',
+        'Serena',
+        'Stephanie',
+        'Fiona'
+      ];
+
+      for (const name of preferredNames) {
+        const match = voices.find(v => v.name.includes(name));
+        if (match) {
+          selectedBritishVoice = match;
+          return;
+        }
+      }
+
+      // Fallback 1: Any en-GB voice that mentions Female or Woman
+      const gbFemale = voices.find(v =>
+        (v.lang === 'en-GB' || v.lang === 'en_GB') &&
+        /female|woman|libby|sonia|hazel|susan|kate|serena/i.test(v.name)
+      );
+      if (gbFemale) {
+        selectedBritishVoice = gbFemale;
+        return;
+      }
+
+      // Fallback 2: Any en-GB voice
+      const anyGb = voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB');
+      if (anyGb) {
+        selectedBritishVoice = anyGb;
+        return;
+      }
+
+      // Fallback 3: Any English female voice
+      const anyEnFemale = voices.find(v => v.lang.startsWith('en') && /female|woman|zira|samantha/i.test(v.name));
+      if (anyEnFemale) {
+        selectedBritishVoice = anyEnFemale;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadBritishFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+    }
+
+    function speakText(text, force = false) {
+      if (!('speechSynthesis' in window)) return;
+      if (!narratorEnabled && !force) return;
+
+      window.speechSynthesis.cancel();
+      loadBritishFemaleVoice();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (selectedBritishVoice) {
+        utterance.voice = selectedBritishVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.96;
+      utterance.pitch = 1.08; // Gentle feminine British cadence
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleNarrator() {
+      narratorEnabled = !narratorEnabled;
+      const statusText = document.getElementById('narratorStatusText');
+      const pulse = document.getElementById('narratorPulse');
+      if (narratorEnabled) {
+        statusText.textContent = "UK Narrator: ON";
+        pulse.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+        showToast("British Female Narrator enabled.", "🔊");
+        speakText("British narrator is now active.", true);
+      } else {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        statusText.textContent = "UK Narrator: OFF";
+        pulse.className = "w-2.5 h-2.5 rounded-full bg-slate-400";
+        showToast("Narrator muted.", "🔇");
+      }
+    }
+
+    function previewBritishVoice() {
+      speakText("Welcome to Y T Tutorial Center! Please enter your full name and student I D number, then click Start Quiz Now to begin your Grade 7 Social Studies assessment.", true);
+      showToast("Playing British Female Narrator preview...", "🇬🇧");
+    }
+
+    function narrateCurrentQuestion() {
+      const item = quizData[currentIndex];
+      const cleanQ = item.question.replace(/^\d+\.\s*/, '');
+      let textToRead = `${item.section}. ${cleanQ} `;
+      if (item.type === 'mcq') {
+        textToRead += item.options.map(o => o.text).join('. ');
+      } else if (item.type === 'tf') {
+        textToRead += "Is this statement True, or False?";
+      } else if (item.type === 'matching') {
+        textToRead += "Select the matching term button from A to G.";
+      }
+      speakText(textToRead, true);
+    }
+
+    function narrateCurrentExplanation() {
+      const item = quizData[currentIndex];
+      const ansObj = userAnswers[currentIndex];
+      const statusPrefix = ansObj
+        ? (ansObj.isCorrect ? "Well done! That is correct. " : "Incorrect. ")
+        : "";
+      speakText(`${statusPrefix}${item.explanationEn}`, true);
+    }
+
+    // ==================== TOAST HELPER (NO alert()) ====================
+    let toastTimer = null;
+    function showToast(message, icon = "ℹ️") {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3600);
+    }
+
+    // ==================== START QUIZ ====================
+    function startQuiz() {
+      const nameVal = document.getElementById('studentNameInput').value.trim();
+      const idVal = document.getElementById('studentIdInput').value.trim();
+      const errEl = document.getElementById('idErrorMsg');
+
+      if (!nameVal || !idVal) {
+        errEl.classList.remove('hidden');
+        showToast("Please enter both your Full Name and Student ID Number.", "⚠️");
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      studentName = nameVal;
+      studentId = idVal;
+
+      document.getElementById('displayStudentName').textContent = `${studentName} (${studentId})`;
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('teacherDashboardScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      buildQuestionGrid();
+      renderQuestion(0);
+      speakText(`Hello ${studentName}. Let's begin Part 1, True or False. Question 1: ${quizData[0].question}`);
+    }
+
+    // ==================== QUESTION NAVIGATOR GRID ====================
+    function buildQuestionGrid() {
+      const grid = document.getElementById('questionGridButtons');
+      grid.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `grid-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => renderQuestion(idx);
+        btn.className = "py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        grid.appendChild(btn);
+      });
+      updateQuestionGridStyles();
+    }
+
+    function updateQuestionGridStyles() {
+      quizData.forEach((_, idx) => {
+        const btn = document.getElementById(`grid-btn-${idx}`);
+        if (!btn) return;
+        const ans = userAnswers[idx];
+        let base = "py-1.5 rounded-lg text-xs font-bold transition ";
+        if (idx === currentIndex) {
+          base += "ring-2 ring-blue-600 ring-offset-1 ";
+        }
+        if (!ans) {
+          base += idx === currentIndex ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200";
+        } else if (ans.isCorrect) {
+          base += "bg-emerald-500 text-white";
+        } else {
+          base += "bg-rose-500 text-white";
+        }
+        btn.className = base;
+      });
+    }
+
+    function toggleQuestionGrid() {
+      document.getElementById('questionGridDrawer').classList.toggle('hidden');
+    }
+
+    // ==================== RENDER QUESTION ====================
+    function renderQuestion(index) {
+      currentIndex = index;
+      const item = quizData[index];
+      const existingAnswer = userAnswers[index];
+
+      // Update header indicators
+      document.getElementById('sectionBadge').textContent = item.section;
+      document.getElementById('questionCounter').textContent = `Question ${index + 1} of ${quizData.length}`;
+      document.getElementById('questionInstruction').textContent = item.instruction;
+      document.getElementById('questionText').textContent = item.question;
+
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const scoreCount = userAnswers.filter(a => a && a.isCorrect).length;
+      document.getElementById('answeredCountLabel').textContent = `Answered: ${answeredCount} of ${quizData.length}`;
+      document.getElementById('liveScoreDisplay').textContent = scoreCount;
+      document.getElementById('progressBar').style.width = `${((index + 1) / quizData.length) * 100}%`;
+
+      // Update Back / Next button states
+      document.getElementById('backBtn').disabled = index === 0;
+      const nextBtn = document.getElementById('nextSkipBtn');
+      const nextLabel = document.getElementById('nextSkipLabel');
+      if (index === quizData.length - 1) {
+        nextBtn.classList.add('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        nextLabel.textContent = existingAnswer ? "Next Question" : "Jump Next / Skip";
+      }
+
+      // Render Options based on Item Type
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      if (item.type === 'matching') {
+        // Matching layout: Left prompt card + Right clickable term buttons grid
+        const wrapper = document.createElement('div');
+        wrapper.className = "grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch";
+
+        const leftCard = document.createElement('div');
+        leftCard.className = "md:col-span-5 p-5 rounded-2xl bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-200 flex flex-col justify-center";
+        leftCard.innerHTML = `
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-2">Column A — Prompt</span>
+          <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${item.question}</p>
+          <p class="text-xs text-slate-500 mt-3 font-medium">Click the matching term button on the right →</p>
+        `;
+
+        const rightCol = document.createElement('div');
+        rightCol.className = "md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5";
+
+        item.options.forEach(opt => {
+          const btn = createOptionButton(opt, existingAnswer, item.correct);
+          rightCol.appendChild(btn);
+        });
+
+        wrapper.appendChild(leftCard);
+        wrapper.appendChild(rightCol);
+        container.appendChild(wrapper);
+      } else if (item.type === 'tf') {
+        // True / False large tactile buttons
+        const grid = document.createElement('div');
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-3.5";
+        item.options.forEach(opt => {
+          const btn = createOptionButton(opt, existingAnswer, item.correct);
+          grid.appendChild(btn);
+        });
+        container.appendChild(grid);
+      } else {
+        // Standard 4-option Multiple Choice
+        const list = document.createElement('div');
+        list.className = "grid grid-cols-1 gap-3";
+        item.options.forEach(opt => {
+          const btn = createOptionButton(opt, existingAnswer, item.correct);
+          list.appendChild(btn);
+        });
+        container.appendChild(list);
+      }
+
+      // Render Feedback Box if already answered (irreversible state preserved)
+      const feedbackBox = document.getElementById('feedbackBox');
+      if (existingAnswer) {
+        showInstantFeedbackUI(item, existingAnswer.selected, existingAnswer.isCorrect);
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      updateQuestionGridStyles();
+    }
+
+    function createOptionButton(opt, existingAnswer, correctKey) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+
+      let classes = "w-full text-left px-4 py-3.5 rounded-2xl border-2 font-semibold text-sm sm:text-base transition-all flex items-center justify-between gap-3 ";
+
+      if (!existingAnswer) {
+        // Unanswered interactive state
+        classes += "bg-white border-slate-200 text-slate-800 hover:border-blue-500 hover:bg-blue-50/60 cursor-pointer shadow-sm active:scale-[0.99]";
+        btn.onclick = () => handleOptionSelect(opt.key);
+      } else {
+        // Locked irreversible state
+        btn.disabled = true;
+        classes += "cursor-not-allowed ";
+
+        if (opt.key === correctKey) {
+          classes += "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm";
+        } else if (opt.key === existingAnswer.selected && !existingAnswer.isCorrect) {
+          classes += "bg-rose-50 border-rose-500 text-rose-950";
+        } else {
+          classes += "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
+        }
+      }
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = opt.text;
+      btn.appendChild(labelSpan);
+
+      // Status icon badge on locked options
+      if (existingAnswer) {
+        const badge = document.createElement('span');
+        badge.className = "flex-shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full ";
+        if (opt.key === correctKey) {
+          badge.className += "bg-emerald-600 text-white";
+          badge.textContent = "✓ Correct";
+          btn.appendChild(badge);
+        } else if (opt.key === existingAnswer.selected && !existingAnswer.isCorrect) {
+          badge.className += "bg-rose-600 text-white";
+          badge.textContent = "✕ Your Choice";
+          btn.appendChild(badge);
+        }
+      }
+
+      btn.className = classes;
+      return btn;
+    }
+
+    // ==================== IRREVERSIBLE ANSWER SELECTION & INSTANT FEEDBACK ====================
+    function handleOptionSelect(selectedKey) {
+      // Prevent changing an already answered question (Irreversible enforcement)
+      if (userAnswers[currentIndex] !== null) {
+        showToast("Your answer is locked and irreversible.", "🔒");
+        return;
+      }
+
+      const item = quizData[currentIndex];
+      const isCorrect = selectedKey === item.correct;
+
+      // Record irreversible choice
+      userAnswers[currentIndex] = {
+        selected: selectedKey,
+        isCorrect: isCorrect
+      };
+
+      // Re-render current question to lock all buttons and show feedback
+      renderQuestion(currentIndex);
+
+      // Narrate instant feedback + English explanation with British female voice
+      const correctOptionObj = item.options.find(o => o.key === item.correct);
+      const correctText = correctOptionObj ? correctOptionObj.text : item.correct;
+      if (isCorrect) {
+        speakText(`Correct! ${item.explanationEn}`);
+      } else {
+        speakText(`Incorrect. The correct answer is ${correctText}. ${item.explanationEn}`);
+      }
+    }
+
+    function showInstantFeedbackUI(item, selectedKey, isCorrect) {
+      const feedbackBox = document.getElementById('feedbackBox');
+      const iconEl = document.getElementById('feedbackBadgeIcon');
+      const headlineEl = document.getElementById('feedbackHeadline');
+      const correctLineEl = document.getElementById('feedbackCorrectLine');
+      const expEnEl = document.getElementById('explanationEn');
+      const expAmEl = document.getElementById('explanationAm');
+
+      const correctOpt = item.options.find(o => o.key === item.correct);
+      const selectedOpt = item.options.find(o => o.key === selectedKey);
+
+      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+
+      if (isCorrect) {
+        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-400');
+        iconEl.textContent = "✅";
+        headlineEl.textContent = "Correct Answer! (Answer Locked)";
+        headlineEl.className = "font-extrabold text-base text-emerald-900";
+        correctLineEl.textContent = `You selected: ${selectedOpt ? selectedOpt.text : selectedKey}`;
+        correctLineEl.className = "text-xs font-bold text-emerald-700";
+      } else {
+        feedbackBox.classList.add('bg-rose-50', 'border-rose-400');
+        iconEl.textContent = "❌";
+        headlineEl.textContent = "Incorrect Selection (Answer Locked)";
+        headlineEl.className = "font-extrabold text-base text-rose-900";
+        correctLineEl.textContent = `Your Choice: ${selectedOpt ? selectedOpt.text : selectedKey}  |  Correct Answer: ${correctOpt ? correctOpt.text : item.correct}`;
+        correctLineEl.className = "text-xs font-bold text-rose-800";
+      }
+
+      expEnEl.textContent = item.explanationEn;
+      expAmEl.textContent = item.explanationAm;
+    }
+
+    // ==================== NAVIGATION: BACK & JUMP NEXT / SKIP ====================
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        renderQuestion(currentIndex - 1);
+      }
+    }
+
+    function nextOrSkipQuestion() {
+      if (currentIndex < quizData.length - 1) {
+        renderQuestion(currentIndex + 1);
+      }
+    }
+
+    // ==================== AUTO-GRADING & SUBMISSION ====================
+    function submitQuiz() {
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const unansweredCount = quizData.length - answeredCount;
+
+      // Calculate breakdown scores
+      let tfScore = 0, matchScore = 0, mcqScore = 0;
+      quizData.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        if (ans && ans.isCorrect) {
+          if (item.type === 'tf') tfScore++;
+          else if (item.type === 'matching') matchScore++;
+          else if (item.type === 'mcq') mcqScore++;
+        }
+      });
+
+      const totalScore = tfScore + matchScore + mcqScore;
+      const percentage = ((totalScore / quizData.length) * 100).toFixed(1);
+      const nowStr = new Date().toLocaleString();
+
+      let letterGrade = "Needs Improvement";
+      if (percentage >= 90) letterGrade = "A (Excellent)";
+      else if (percentage >= 80) letterGrade = "B (Very Good)";
+      else if (percentage >= 70) letterGrade = "C (Good)";
+      else if (percentage >= 50) letterGrade = "D (Satisfactory)";
+
+      // Populate Results Screen
+      document.getElementById('resStudentName').textContent = studentName;
+      document.getElementById('resStudentId').textContent = studentId;
+      document.getElementById('resTimestamp').textContent = `Submitted: ${nowStr}`;
+      document.getElementById('resRawScore').textContent = totalScore;
+      document.getElementById('resPercentage').textContent = `${percentage}% (${unansweredCount} skipped)`;
+      document.getElementById('resGradeBadge').textContent = letterGrade;
+      document.getElementById('resBreakdown').textContent = `T/F: ${tfScore}/5 • Match: ${matchScore}/5 • MCQ: ${mcqScore}/60`;
+
+      // Configure Mailto link for mesayferedegn2@gmail.com
+      const subject = encodeURIComponent(`Grade 7 Social Studies Unit 1 Quiz Result - ${studentName} (${studentId})`);
+      const bodyText =
+`YT TUTORIAL CENTER - OFFICIAL QUIZ SCORE REPORT
+--------------------------------------------------
+Student Full Name: ${studentName}
+Student ID Number: ${studentId}
+Assessment: Grade 7 Social Studies - Unit 1 (Physical Characteristics of the Earth)
+Date & Time: ${nowStr}
+
+SCORE SUMMARY:
+- Total Score: ${totalScore} / 70 (${percentage}%)
+- Performance Rating: ${letterGrade}
+- Part I (True/False): ${tfScore} / 5
+- Part II (Matching): ${matchScore} / 5
+- Part III (Multiple Choice): ${mcqScore} / 60
+- Unanswered / Skipped Items: ${unansweredCount}
+--------------------------------------------------
+Sent via YT Tutorial Center Interactive Quiz System (Contact: 0938017837)`;
+
+      document.getElementById('mailtoTeacherBtn').href = `mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+      window.latestReportText = bodyText;
+
+      // Save submission record to localStorage for Teacher Summary Dashboard
+      saveSubmissionRecord({
+        name: studentName,
+        id: studentId,
+        score: totalScore,
+        total: quizData.length,
+        percentage: parseFloat(percentage),
+        tfScore,
+        matchScore,
+        mcqScore,
+        timestamp: nowStr
+      });
+
+      // Build complete item review list
+      buildReviewList();
+
+      // Switch view to Results
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      speakText(`Assessment submitted! ${studentName}, your final score is ${totalScore} out of 70, which is ${percentage} percent. You can now email your score report to your teacher.`);
+    }
+
+    function buildReviewList() {
+      const list = document.getElementById('reviewListContainer');
+      list.innerHTML = '';
+
+      quizData.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        const correctOpt = item.options.find(o => o.key === item.correct);
+        const selectedOpt = ans ? item.options.find(o => o.key === ans.selected) : null;
+
+        const card = document.createElement('div');
+        const statusColor = !ans
+          ? "border-amber-300 bg-amber-50/40"
+          : ans.isCorrect
+            ? "border-emerald-300 bg-emerald-50/40"
+            : "border-rose-300 bg-rose-50/40";
+
+        const badgeHtml = !ans
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900">Skipped</span>`
+          : ans.isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">Correct (+1)</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">Incorrect (0)</span>`;
+
+        card.className = `p-4 rounded-2xl border ${statusColor} space-y-2`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-500">Item ${idx + 1} • ${item.section}</span>
+            ${badgeHtml}
+          </div>
+          <p class="text-sm font-bold text-slate-900">${item.question}</p>
+          <p class="text-xs font-semibold text-slate-700">
+            Your Answer: <span class="font-bold">${selectedOpt ? selectedOpt.text : 'None'}</span> &nbsp;|&nbsp;
+            Correct Answer: <span class="font-bold text-emerald-700">${correctOpt ? correctOpt.text : item.correct}</span>
+          </p>
+          <div class="text-xs text-slate-700 bg-white/80 p-3 rounded-xl space-y-1">
+            <p><strong>EN:</strong> ${item.explanationEn}</p>
+            <p class="font-amharic text-slate-900"><strong>አማርኛ:</strong> ${item.explanationAm}</p>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function copyReportToClipboard() {
+      if (!window.latestReportText) return;
+      const ta = document.createElement('textarea');
+      ta.value = window.latestReportText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast("Score report copied! Ready to paste into email.", "📋");
+    }
+
+    function resetQuizForNewStudent() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      currentIndex = 0;
+      userAnswers = new Array(quizData.length).fill(null);
+      document.getElementById('studentNameInput').value = '';
+      document.getElementById('studentIdInput').value = '';
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('welcomeScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== TEACHER SUMMARY DASHBOARD ====================
+    const STORAGE_KEY = "yt_tutorial_g7_unit1_results_v1";
+
+    function getStoredSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSubmissionRecord(record) {
+      const records = getStoredSubmissions();
+      records.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function openTeacherDashboard() {
+      renderTeacherDashboard();
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('teacherDashboardScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById('teacherDashboardScreen').classList.add('hidden');
+      if (studentName && studentId) {
+        document.getElementById('quizScreen').classList.remove('hidden');
+      } else {
+        document.getElementById('welcomeScreen').classList.remove('hidden');
+      }
+    }
+
+    function renderTeacherDashboard() {
+      const records = getStoredSubmissions();
+      const tbody = document.getElementById('teacherTableBody');
+      tbody.innerHTML = '';
+
+      document.getElementById('dashTotalStudents').textContent = records.length;
+
+      if (records.length === 0) {
+        document.getElementById('dashAvgScore').textContent = "0%";
+        document.getElementById('dashHighScore').textContent = "0 / 70";
+        document.getElementById('dashPassRate').textContent = "0%";
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 px-4 text-center text-slate-400 font-medium">
+              No student submissions recorded yet on this browser. Completed quizzes automatically appear here.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const avgPct = (records.reduce((sum, r) => sum + r.percentage, 0) / records.length).toFixed(1);
+      const maxRaw = Math.max(...records.map(r => r.score));
+      const passCount = records.filter(r => r.percentage >= 50).length;
+      const passRate = ((passCount / records.length) * 100).toFixed(0);
+
+      document.getElementById('dashAvgScore').textContent = `${avgPct}%`;
+      document.getElementById('dashHighScore').textContent = `${maxRaw} / 70`;
+      document.getElementById('dashPassRate').textContent = `${passRate}%`;
+
+      records.forEach((rec, i) => {
+        const mailSubj = encodeURIComponent(`Student Result: ${rec.name} (${rec.id}) - ${rec.score}/70`);
+        const mailBody = encodeURIComponent(
+          `Student: ${rec.name}\nID: ${rec.id}\nScore: ${rec.score}/70 (${rec.percentage}%)\nBreakdown: T/F ${rec.tfScore}/5, Matching ${rec.matchScore}/5, MCQ ${rec.mcqScore}/60\nSubmitted: ${rec.timestamp}`
+        );
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 transition";
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-bold text-slate-500">${i + 1}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${rec.name}</td>
+          <td class="py-3 px-4 font-medium text-slate-700">${rec.id}</td>
+          <td class="py-3 px-4 font-extrabold text-blue-700">${rec.score} / 70</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${rec.percentage >= 50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${rec.percentage}%
+            </span>
+          </td>
+          <td class="py-3 px-4 text-xs text-slate-500">${rec.timestamp}</td>
+          <td class="py-3 px-4">
+            <a href="mailto:mesayferedegn2@gmail.com?subject=${mailSubj}&body=${mailBody}"
+              class="text-xs font-bold text-indigo-600 hover:underline">
+              Email Report
+            </a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportDashboardCSV() {
+      const records = getStoredSubmissions();
+      if (!records.length) {
+        showToast("No records available to export.", "⚠️");
+        return;
+      }
+      const headers = ["Full Name", "Student ID", "Score", "Total", "Percentage", "T/F", "Matching", "MCQ", "Timestamp"];
+      const rows = records.map(r => [
+        `"${r.name}"`, `"${r.id}"`, r.score, r.total, `${r.percentage}%`, r.tfScore, r.matchScore, r.mcqScore, `"${r.timestamp}"`
+      ].join(","));
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", "Grade7_Social_Studies_Unit1_Results.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("CSV exported successfully.", "✅");
+    }
+
+    function clearTeacherRecords() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderTeacherDashboard();
+      showToast("Teacher dashboard records cleared.", "🗑️");
+    }
+  </script>
+</body>
+</html>
